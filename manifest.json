@@ -1,0 +1,16 @@
+{
+  "name": "STEADY 2027 — Alpine Life OS",
+  "short_name": "STEADY",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b131d",
+  "theme_color": "#0b131d",
+  "icons": [
+    {
+      "src": "watermarked_img_12400172963548790879.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
