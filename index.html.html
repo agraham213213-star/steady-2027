@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEADY 2027 — Alpine Life OS</title>
+  <!-- PWA App Metadata -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="watermarked_img_12400172963548790879.jpg.JPEG" />
+  <link rel="apple-touch-icon" href="watermarked_img_12400172963548790879.jpg.JPEG" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="STEADY" />
+  <meta name="theme-color" content="#0b131d" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-overlay: linear-gradient(180deg, rgba(10, 18, 28, 0.58) 0%, rgba(7, 12, 19, 0.80) 100%);
+      --glass-bg: rgba(15, 23, 34, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --accent: #f59e0b;
+      --accent-soft: #fbbf24;
+    }
+    body.theme-emerald {
+      --bg-overlay: linear-gradient(180deg, rgba(6, 24, 20, 0.62) 0%, rgba(4, 15, 13, 0.84) 100%);
+      --accent: #10b981;
+      --accent-soft: #34d399;
+    }
+    body.theme-amber {
+      --bg-overlay: linear-gradient(180deg, rgba(28, 16, 10, 0.58) 0%, rgba(16, 9, 6, 0.84) 100%);
+      --accent: #f97316;
+      --accent-soft: #fb923c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      color: #f8fafc;
+      background-color: #0b131d;
+      background-image:
+        var(--bg-overlay),
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 1.25rem;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.36);
+    }
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 0.9rem;
+    }
+    .nav-active {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #0b1120;
+      font-weight: 700;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .btn-accent:hover { filter: brightness(1.08); }
+    .btn-accent:active { transform: scale(0.96); }
+    .check-circle {
+      width: 22px; height: 22px; border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; cursor: pointer; transition: all 0.2s ease;
+    }
+    .check-circle.checked {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b1120;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+    .dots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(14px, 1fr));
+      gap: 5px;
+    }
+    .bookshelf-wood {
+      background: linear-gradient(180deg, #5c3a21 0%, #3d2412 100%);
+      border-top: 2px solid #8a5a36;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-7 py-4 pb-16">
+    <!-- Top Header -->
+    <header class="flex flex-col lg:flex-row items-center justify-between gap-3 mb-5">
+      <div class="flex items-center justify-between w-full lg:w-auto">
+        <button onclick="switchTab('today')" class="flex items-center gap-2.5 text-left">
+          <div class="w-9 h-9 rounded-xl bg-[#0d1f26] border border-white/15 shadow-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <svg viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+              <path d="M8 46 L26 16 L34 29 L41 21 L56 46 Z" fill="#ffffff" />
+              <path d="M22 46 C26 38, 36 38, 30 28 C27 23, 30 19, 26 16" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-black tracking-tight text-white text-sm sm:text-base leading-none">STEADY <span class="text-amber-400">2027</span></div>
+            <div id="saveStatus" class="text-[10px] text-slate-300/80 mt-0.5">Alpine Life OS</div>
+          </div>
+        </button>
+        <div class="lg:hidden flex items-center gap-1.5">
+          <button onclick="shiftDate(-1)" class="w-7 h-7 rounded-full glass-soft text-xs font-bold">‹</button>
+          <input id="datePickerMobile" type="date" min="2026-12-30" max="2027-12-31" class="glass-soft px-2 py-1 text-xs text-white bg-transparent focus:outline-none" />
+          <button onclick="shiftDate(1)" class="w-7 h-7 rounded-full glass-soft text-xs font-bold">›</button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="glass px-1.5 py-1 flex items-center gap-1 overflow-x-auto max-w-full rounded-full">
+        <button data-tab="today" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap">Today</button>
+        <button data-tab="climb" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap">Climb</button>
+        <button data-tab="physical" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap">Physical</button>
+        <button data-tab="learn" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap">Learn</button>
+        <button data-tab="glow" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap">Glow</button>
+        <button data-tab="money" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap">Money (£)</button>
+        <button data-tab="year" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap">2027</button>
+        <button data-tab="me" class="tab-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 hover:text-white whitespace-nowrap">Me</button>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-2">
+        <button onclick="shiftDate(-1)" class="w-8 h-8 rounded-full glass-soft text-sm font-bold">‹</button>
+        <input id="datePicker" type="date" min="2026-12-30" max="2027-12-31" class="glass-soft px-3 py-1.5 text-xs font-semibold text-white bg-transparent rounded-full focus:outline-none" />
+        <button onclick="shiftDate(1)" class="w-8 h-8 rounded-full glass-soft text-sm font-bold">›</button>
+      </div>
+    </header>
+
+    <main id="viewContainer"></main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-all duration-200">
+    <div class="glass px-4 py-2.5 text-xs font-semibold text-white border-amber-400/50">
+      <span id="toastText">Saved</span>
+    </div>
+  </div>
+
+  <!-- Strictly hidden Confirm Modal -->
+  <div id="confirmModal" style="display:none;" class="fixed inset-0 z-50 items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass max-w-sm w-full p-6">
+      <h3 id="confirmTitle" class="text-base font-bold text-white mb-2">Confirm</h3>
+      <p id="confirmDesc" class="text-xs text-slate-300 mb-5">Are you sure?</p>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancel" class="px-4 py-2 rounded-xl text-xs font-semibold glass-soft">Cancel</button>
+        <button id="confirmOk" class="px-4 py-2 rounded-xl text-xs btn-accent">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'steady_2027_alpine_v6';
+    const DEFAULT_DATE = '2026-12-30';
+    let activeTab = 'today';
+    let currentDate = DEFAULT_DATE;
+
+    function uid() { return 'id_' + Math.random().toString(36).slice(2, 9); }
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function createDefaultState() {
+      return {
+        theme: 'dusk',
+        settings: {
+          name: 'Alex',
+          waterTitle: 'Water',
+          waterGoal: 8,
+          sleepTitle: 'Sleep',
+          sleepGoal: 8,
+          moveTitle: 'Move',
+          moveGoal: 45,
+          readingTitle: 'Reading',
+          readingGoal: 5,
+          defaultBook: 'Atomic Habits',
+          savingsTitle: 'Savings',
+          savingsGoal: 5000,
+          savingsCurrent: 0,
+          glowCounterTitle: 'Glow Counter',
+          glowCounter: 0,
+        },
+        restPassesUsed: {},
+        goals: [
+          { id: 'g1', text: 'Run a sub-22 min 5K', done: false },
+          { id: 'g2', text: 'Read 12 books in 2027', done: false },
+          { id: 'g3', text: 'Save £5,000', done: false },
+        ],
+        challenges: [
+          { id: 'c1', text: 'Summit a mountain peak', done: false },
+          { id: 'c2', text: 'Cold water swim', done: false },
+        ],
+        habits: [
+          { id: 'h1', name: 'Move for 45 mins' },
+          { id: 'h2', name: 'Read 5 pages' },
+          { id: 'h3', name: 'No phone in bed' },
+          { id: 'h4', name: 'Plan tomorrow' },
+        ],
+        books: [
+          { id: 'b1', title: 'Atomic Habits', color: '#d97706' },
+          { id: 'b2', title: 'Deep Work', color: '#0284c7' },
+          { id: 'b3', title: 'The Alchemist', color: '#059669' },
+        ],
+        subjects: [
+          { id: 'sub1', name: 'Mathematics', pct: 0 },
+          { id: 'sub2', name: 'Physics', pct: 0 },
+          { id: 'sub3', name: 'History', pct: 0 },
+        ],
+        speedPlan: [
+          { id: 'sp1', day: 'Mon', focus: 'Acceleration (10m x 6)', done: false },
+          { id: 'sp2', day: 'Wed', focus: 'Max Velocity Flying 20m', done: false },
+          { id: 'sp3', day: 'Fri', focus: 'Plyometrics & Bounding', done: false },
+        ],
+        weeklyPlan: [
+          { id: 'wp1', day: 'Mon', items: 'Hockey' },
+          { id: 'wp2', day: 'Tue', items: 'Football & Gym' },
+          { id: 'wp3', day: 'Wed', items: 'Gym' },
+          { id: 'wp4', day: 'Thu', items: 'Football' },
+          { id: 'wp5', day: 'Fri', items: 'Hockey & Gym' },
+          { id: 'wp6', day: 'Sat', items: 'Match Day' },
+          { id: 'wp7', day: 'Sun', items: 'Gym' },
+        ],
+        glowItems: [
+          { id: 'gl1', text: 'Creatine & Supplements' },
+          { id: 'gl2', text: 'Skincare Routine' },
+          { id: 'gl3', text: 'Cold Water Face Wash' },
+          { id: 'gl4', text: 'Posture & Jawline Check' },
+        ],
+        monthlyEarnings: [0,0,0,0,0,0,0,0,0,0,0,0],
+        spentTotal: 0,
+        days: {}
+      };
+    }
+
+    let state = createDefaultState();
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.settings) {
+            state = {
+              ...createDefaultState(),
+              ...parsed,
+              settings: { ...createDefaultState().settings, ...parsed.settings }
+            };
+          }
+        }
+      } catch (e) { console.warn(e); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      const el = document.getElementById('saveStatus');
+      if (el) el.textContent = 'Saved';
+    }
+
+    function applyTheme() {
+      document.body.classList.remove('theme-emerald', 'theme-amber');
+      if (state.theme === 'emerald') document.body.classList.add('theme-emerald');
+      if (state.theme === 'amber') document.body.classList.add('theme-amber');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      const tx = document.getElementById('toastText');
+      if (!t || !tx) return;
+      tx.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => {
+        t.classList.add('opacity-0');
+        t.classList.remove('opacity-100');
+      }, 1900);
+    }
+
+    function customConfirm(title, desc, cb) {
+      const m = document.getElementById('confirmModal');
+      if (!m) return;
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmDesc').textContent = desc;
+      m.style.display = 'flex';
+      const close = () => { m.style.display = 'none'; };
+      document.getElementById('confirmCancel').onclick = close;
+      document.getElementById('confirmOk').onclick = () => { close(); cb(); };
+    }
+
+    function getDay(ds) {
+      if (!state.days[ds]) {
+        state.days[ds] = {
+          top3: [
+            { id: uid(), text: '', done: false },
+            { id: uid(), text: '', done: false },
+            { id: uid(), text: '', done: false },
+          ],
+          water: 0,
+          sleep: 0,
+          move: 0,
+          pagesRead: 0,
+          fruits: [false, false, false],
+          creatine: false,
+          skincare: false,
+          glowDone: {},
+          habitsDone: {},
+          studyMins: 0,
+          steps: 0,
+          screenTime: 0,
+          oneLine: '',
+        };
+      }
+      if (!Array.isArray(state.days[ds].fruits)) state.days[ds].fruits = [false, false, false];
+      if (!state.days[ds].glowDone) state.days[ds].glowDone = {};
+      return state.days[ds];
+    }
+
+    function addDays(ds, delta) {
+      const [y,m,d] = ds.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+    }
+
+    function syncDateInputs() {
+      const dp = document.getElementById('datePicker');
+      const dpm = document.getElementById('datePickerMobile');
+      if (dp) dp.value = currentDate;
+      if (dpm) dpm.value = currentDate;
+    }
+
+    function updateTabsUI() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === activeTab) {
+          btn.classList.add('nav-active');
+          btn.classList.remove('text-slate-200');
+        } else {
+          btn.classList.remove('nav-active');
+          btn.classList.add('text-slate-200');
+        }
+      });
+    }
+
+    window.switchTab = (tab) => {
+      activeTab = tab;
+      updateTabsUI();
+      render();
+    };
+
+    window.shiftDate = (delta) => {
+      const next = addDays(currentDate, delta);
+      if (next >= '2026-12-30' && next <= '2027-12-31') {
+        currentDate = next;
+        syncDateInputs();
+        render();
+      }
+    };
+
+    function computePct(ds) {
+      const day = state.days[ds];
+      if (!day) return 0;
+      const s = state.settings;
+      const scores = [
+        Math.min(1, (day.water || 0) / Math.max(1, s.waterGoal)),
+        Math.min(1, (day.move || 0) / Math.max(1, s.moveGoal)),
+        Math.min(1, (day.pagesRead || 0) / Math.max(1, s.readingGoal)),
+      ];
+      if (state.habits.length > 0) {
+        const doneCount = state.habits.filter(h => day.habitsDone?.[h.id]).length;
+        scores.push(doneCount / state.habits.length);
+      }
+      const filledTop = (day.top3 || []).filter(t => t.text && t.text.trim().length > 0);
+      if (filledTop.length > 0) {
+        scores.push(filledTop.filter(t => t.done).length / filledTop.length);
+      }
+      return Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 100);
+    }
+
+    function renderToday() {
+      const d = getDay(currentDate);
+      const s = state.settings;
+      const waterPct = Math.min(100, Math.round(((d.water || 0) / Math.max(1, s.waterGoal)) * 100));
+      const sleepDays = [];
+      for (let i = 29; i >= 0; i--) {
+        const ds = addDays(currentDate, -i);
+        sleepDays.push({ ds, val: state.days[ds]?.sleep || 0 });
+      }
+      const mins = d.screenTime || 0;
+      const maxMins = 480;
+      const ratio = Math.min(1, mins / maxMins);
+      const arcLen = 220;
+      const dashOffset = arcLen - ratio * arcLen;
+      const stColor = mins <= 120 ? '#34d399' : mins <= 240 ? '#fbbf24' : '#fb7185';
+      const stStatus = mins <= 120 ? 'Steady & Low' : mins <= 240 ? 'Moderate Use' : 'High Usage';
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Screen Time Tracker (Speed-Test Gauge) -->
+          <section class="glass lg:col-span-12 p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-rose-300">Screen Time</h2>
+              <div class="text-xs text-slate-300 mt-1">Speed-test gauge (0–8h daily scale)</div>
+              <div class="mt-3 flex items-center justify-center md:justify-start gap-2 text-[11px] font-semibold">
+                <span class="px-2.5 py-1 rounded-full glass-soft text-emerald-300">0–2h Low</span>
+                <span class="px-2.5 py-1 rounded-full glass-soft text-amber-300">2–4h Mod</span>
+                <span class="px-2.5 py-1 rounded-full glass-soft text-rose-300">4h+ High</span>
+              </div>
+            </div>
+
+            <div class="relative flex flex-col items-center justify-center">
+              <svg viewBox="0 0 180 110" class="w-52 sm:w-60 h-auto overflow-visible">
+                <defs>
+                  <linearGradient id="stGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#34d399" />
+                    <stop offset="50%" stop-color="#fbbf24" />
+                    <stop offset="100%" stop-color="#fb7185" />
+                  </linearGradient>
+                </defs>
+                <path d="M 20 95 A 70 70 0 0 1 160 95" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="14" stroke-linecap="round" />
+                <path d="M 20 95 A 70 70 0 0 1 160 95" fill="none" stroke="url(#stGaugeGrad)" stroke-width="14" stroke-linecap="round"
+                  stroke-dasharray="${arcLen}" stroke-dashoffset="${dashOffset}"
+                  style="transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);" />
+                <text x="16" y="108" fill="rgba(255,255,255,0.5)" font-size="9" text-anchor="middle">0h</text>
+                <text x="90" y="14" fill="rgba(255,255,255,0.5)" font-size="9" text-anchor="middle">4h</text>
+                <text x="164" y="108" fill="rgba(255,255,255,0.5)" font-size="9" text-anchor="middle">8h</text>
+              </svg>
+              <div class="absolute bottom-2 flex flex-col items-center">
+                <div class="text-3xl font-black text-white leading-none">${Math.floor(mins / 60)}h ${mins % 60}m</div>
+                <div class="text-[11px] font-bold mt-1" style="color:${stColor}">${stStatus}</div>
+              </div>
+            </div>
+
+            <div class="flex gap-2.5 w-full md:w-auto">
+              <button onclick="adjDay('screenTime',-30)" class="flex-1 md:flex-none glass-soft px-5 py-2.5 text-xs font-bold hover:bg-white/10 transition">−30m</button>
+              <button onclick="adjDay('screenTime',30)" class="flex-1 md:flex-none btn-accent px-5 py-2.5 rounded-xl text-xs">+30m</button>
+            </div>
+          </section>
+
+          <!-- Top 3 -->
+          <section class="glass lg:col-span-6 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">Top 3 Priorities</h2>
+              <button onclick="addTop3()" class="text-xs text-amber-300 font-semibold">+ Add</button>
+            </div>
+            <div class="space-y-2">
+              ${d.top3.map((t, i) => `
+                <div class="flex items-center gap-2">
+                  <button onclick="toggleTop3('${t.id}')" class="check-circle ${t.done ? 'checked' : ''}">${t.done ? '✓' : ''}</button>
+                  <input value="${esc(t.text)}" placeholder="Priority ${i+1}..." onchange="editTop3('${t.id}', this.value)"
+                    class="flex-1 bg-transparent border-b border-white/10 text-xs sm:text-sm py-1 focus:outline-none focus:border-amber-400 ${t.done ? 'line-through text-slate-400' : 'text-white'}" />
+                  <button onclick="delTop3('${t.id}')" class="text-slate-400 hover:text-red-400 text-xs px-1">&times;</button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Tapered Water Glass -->
+          <section class="glass lg:col-span-3 p-5 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-sky-300">${esc(s.waterTitle)}</h2>
+              <span class="text-xs font-bold text-sky-300">${waterPct}%</span>
+            </div>
+            <div class="flex items-end justify-between my-3">
+              <svg viewBox="0 0 64 96" class="w-16 h-24">
+                <defs>
+                  <clipPath id="wClip"><polygon points="8,8 56,8 48,88 16,88"/></clipPath>
+                  <linearGradient id="wGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#0284c7"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="8,8 56,8 48,88 16,88" fill="rgba(255,255,255,0.06)"/>
+                <rect x="0" y="${88 - (waterPct * 0.78)}" width="64" height="90" fill="url(#wGrad)" clip-path="url(#wClip)"/>
+                ${waterPct > 0 ? `<ellipse cx="32" cy="${88 - (waterPct * 0.78)}" rx="21" ry="3" fill="rgba(186,230,253,0.7)" clip-path="url(#wClip)"/>` : ''}
+                <polygon points="8,8 56,8 48,88 16,88" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2.2"/>
+                <line x1="15" y1="16" x2="20" y2="80" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+                <ellipse cx="32" cy="8" rx="24" ry="2.5" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+              </svg>
+              <div class="text-right">
+                <div class="text-3xl font-black">${d.water}</div>
+                <div class="text-[11px] text-slate-300">/ ${s.waterGoal} glasses</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="adjDay('water',-1)" class="flex-1 glass-soft py-1.5 text-sm font-bold">−</button>
+              <button onclick="adjDay('water',1)" class="flex-1 btn-accent py-1.5 rounded-xl text-sm">+</button>
+            </div>
+          </section>
+
+          <!-- Move -->
+          <section class="glass lg:col-span-3 p-5 flex flex-col justify-between">
+            <div class="flex justify-between">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-amber-300">${esc(s.moveTitle)}</h2>
+              <span class="text-[11px] text-slate-300">Goal ${s.moveGoal}m</span>
+            </div>
+            <div class="my-4 text-center">
+              <div class="text-4xl font-black">${d.move}</div>
+              <div class="text-xs text-slate-300">minutes</div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="adjDay('move',-5)" class="flex-1 glass-soft py-1.5 text-xs font-bold">−5m</button>
+              <button onclick="adjDay('move',5)" class="flex-1 btn-accent py-1.5 rounded-xl text-xs">+5m</button>
+            </div>
+          </section>
+
+          <!-- Reading -->
+          <section class="glass lg:col-span-3 p-5 flex flex-col justify-between">
+            <div class="flex justify-between">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-300">${esc(s.readingTitle)}</h2>
+              <span class="text-[11px] text-slate-300">Goal ${s.readingGoal}p</span>
+            </div>
+            <div class="my-4 text-center">
+              <div class="text-4xl font-black">${d.pagesRead}</div>
+              <div class="text-xs text-slate-300">pages</div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="adjDay('pagesRead',-1)" class="flex-1 glass-soft py-1.5 text-xs font-bold">−1</button>
+              <button onclick="adjDay('pagesRead',1)" class="flex-1 btn-accent py-1.5 rounded-xl text-xs">+1</button>
+            </div>
+          </section>
+
+          <!-- Sleep Counter -->
+          <section class="glass lg:col-span-3 p-5 flex flex-col justify-between">
+            <div class="flex justify-between">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-300">${esc(s.sleepTitle)}</h2>
+              <span class="text-[11px] text-slate-300">Goal ${s.sleepGoal}h</span>
+            </div>
+            <div class="my-4 text-center">
+              <div class="text-4xl font-black">${(d.sleep||0).toFixed(1)}</div>
+              <div class="text-xs text-slate-300">hours</div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="adjDay('sleep',-0.5)" class="flex-1 glass-soft py-1.5 text-xs font-bold">−0.5</button>
+              <button onclick="adjDay('sleep',0.5)" class="flex-1 btn-accent py-1.5 rounded-xl text-xs">+0.5</button>
+            </div>
+          </section>
+
+          <!-- Architectural Sleep City Skyline (30 Nights) -->
+          <section class="glass lg:col-span-7 p-5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200 mb-3">Sleep City Skyline (30 Nights)</h2>
+            <div class="flex items-end gap-1 h-28 border-b border-white/15 pb-1 overflow-x-auto">
+              ${sleepDays.map(sd => {
+                const h = sd.val > 0 ? Math.max(24, Math.min(100, Math.round((sd.val / 10) * 100))) : 14;
+                const lit = sd.val >= s.sleepGoal;
+                return `
+                  <div title="${sd.ds}: ${sd.val}h" class="flex-1 min-w-[8px] rounded-t-[2px] flex flex-col items-center justify-evenly py-1 ${lit ? 'bg-gradient-to-t from-amber-700 to-amber-400' : 'bg-slate-800/90 border border-white/10'}" style="height:${h}%">
+                    <span class="w-1 h-1 rounded-[1px] ${lit ? 'bg-amber-100' : 'bg-white/20'}"></span>
+                    ${h > 45 ? `<span class="w-1 h-1 rounded-[1px] ${lit ? 'bg-amber-200' : 'bg-white/15'}"></span>` : ''}
+                    ${h > 70 ? `<span class="w-1 h-1 rounded-[1px] ${lit ? 'bg-white' : 'bg-white/10'}"></span>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Habits -->
+          <section class="glass lg:col-span-5 p-5">
+            <div class="flex justify-between items-center mb-3">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-200">Daily Habits</h2>
+              <button onclick="addHabit()" class="text-xs text-amber-300 font-semibold">+ Add</button>
+            </div>
+            <div class="space-y-2">
+              ${state.habits.map(h => {
+                const on = !!d.habitsDone?.[h.id];
+                return `
+                  <div class="flex items-center justify-between gap-2 glass-soft px-3 py-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <button onclick="toggleHabit('${h.id}')" class="check-circle ${on ? 'checked' : ''}">${on ? '✓' : ''}</button>
+                      <input value="${esc(h.name)}" onchange="editHabit('${h.id}', this.value)" class="bg-transparent text-xs sm:text-sm text-white focus:outline-none truncate" />
+                    </div>
+                    <button onclick="delHabit('${h.id}')" class="text-slate-400 hover:text-red-400 text-xs">&times;</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderClimb() {
+      const doneGoals = state.goals.filter(g => g.done).length + state.challenges.filter(c => c.done).length;
+      const totalGoals = Math.max(1, state.goals.length + state.challenges.length);
+      const pct = Math.round((doneGoals / totalGoals) * 100);
+      const monthKey = currentDate.slice(0, 7);
+      const passesUsed = state.restPassesUsed[monthKey] || 0;
+
+      const isMobile = window.innerWidth < 640;
+      const pts = isMobile
+        ? [[6,94],[18,78],[28,63],[37,48],[44,34],[50,24]]
+        : [[4,94],[15,78],[26,62],[36,44],[44,28],[50,16]];
+      const totalSeg = pts.length - 1;
+      const clampedPct = Math.max(0, Math.min(100, pct));
+      const exactPos = (clampedPct / 100) * totalSeg;
+      const fullIdx = Math.floor(exactPos);
+      const frac = exactPos - fullIdx;
+      const activePts = pts.slice(0, fullIdx + 1);
+      if (fullIdx < totalSeg && frac > 0) {
+        const p1 = pts[fullIdx], p2 = pts[fullIdx + 1];
+        activePts.push([p1[0] + (p2[0] - p1[0]) * frac, p1[1] + (p2[1] - p1[1]) * frac]);
+      }
+      const dashedStr = pts.map(p => `${p[0]},${p[1]}`).join(' ');
+      const polylineStr = activePts.map(p => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ');
+      const last = activePts[activePts.length - 1];
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="glass lg:col-span-7 p-4 overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold text-white">2D Alpine Ridge Ascent</h2>
+                <p class="text-[11px] text-slate-300">Progress: <strong class="text-amber-300">${pct}%</strong> to summit</p>
+              </div>
+              <button onclick="useRestPass()" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${passesUsed < 2 ? 'btn-accent' : 'glass-soft opacity-50'}">
+                Rest Day Pass (${2 - passesUsed}/2 left)
+              </button>
+            </div>
+            <div class="relative rounded-xl overflow-hidden border border-white/15 h-[320px] sm:h-[390px]">
+              <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=80" alt="Alpine Mountain" class="w-full h-full object-cover object-center" />
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+                <polyline points="${dashedStr}" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.9" stroke-dasharray="2 2"/>
+                <polyline points="${polylineStr}" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="${last[0]}" cy="${last[1]}" r="2.2" fill="#fbbf24" stroke="#fff" stroke-width="0.6"/>
+              </svg>
+            </div>
+          </section>
+
+          <section class="glass lg:col-span-5 p-5 space-y-5">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">2027 Goals</h3>
+                <button onclick="addGoal()" class="text-xs text-amber-300 font-semibold">+ Add Goal</button>
+              </div>
+              <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                ${state.goals.map(g => `
+                  <div class="flex items-center gap-2 glass-soft px-3 py-2">
+                    <button onclick="toggleGoal('${g.id}')" class="check-circle ${g.done ? 'checked' : ''}">${g.done ? '✓' : ''}</button>
+                    <input value="${esc(g.text)}" onchange="editGoal('${g.id}', this.value)" class="flex-1 bg-transparent text-xs text-white focus:outline-none" />
+                    <button onclick="delGoal('${g.id}')" class="text-slate-400 hover:text-red-400 text-xs">&times;</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Outdoors Challenges</h3>
+                <button onclick="addChallenge()" class="text-xs text-emerald-300 font-semibold">+ Add</button>
+              </div>
+              <div class="space-y-2 max-h-44 overflow-y-auto pr-1">
+                ${state.challenges.map(c => `
+                  <div class="flex items-center gap-2 glass-soft px-3 py-2">
+                    <button onclick="toggleChallenge('${c.id}')" class="check-circle ${c.done ? 'checked' : ''}">${c.done ? '✓' : ''}</button>
+                    <input value="${esc(c.text)}" onchange="editChallenge('${c.id}', this.value)" class="flex-1 bg-transparent text-xs text-white focus:outline-none" />
+                    <button onclick="delChallenge('${c.id}')" class="text-slate-400 hover:text-red-400 text-xs">&times;</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderPhysical() {
+      const d = getDay(currentDate);
+      const plan = state.weeklyPlan || [
+        { id: 'wp1', day: 'Mon', items: 'Hockey' },
+        { id: 'wp2', day: 'Tue', items: 'Football & Gym' },
+        { id: 'wp3', day: 'Wed', items: 'Gym' },
+        { id: 'wp4', day: 'Thu', items: 'Football' },
+        { id: 'wp5', day: 'Fri', items: 'Hockey & Gym' },
+        { id: 'wp6', day: 'Sat', items: 'Match Day' },
+        { id: 'wp7', day: 'Sun', items: 'Gym' },
+      ];
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="glass lg:col-span-12 p-5">
+            <h2 class="text-sm font-bold text-white mb-3">Weekly Plan</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+              ${plan.map(p => `
+                <div class="glass-soft p-3 text-center">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">${esc(p.day)}</div>
+                  <div class="text-xs text-white font-medium mt-1">${esc(p.items)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+          <section class="glass lg:col-span-6 p-5">
+            <h2 class="text-sm font-bold text-white mb-3">Dedicated Speed Plan</h2>
+            <div class="space-y-2.5">
+              ${state.speedPlan.map(sp => {
+                const isOpen = !!sp.expanded;
+                const detail = sp.detail || (
+                  sp.day === 'Mon' ? 'Warm up 10m dynamic drills. 6 × 10m maximal starts from 2-point stance with 90s full recovery between reps.' :
+                  sp.day === 'Wed' ? '20m build-up into 20m flying sprint at 95–100% effort. 4–5 reps, 3 min walk-back recovery.' :
+                  'Pogo hops 3×15, broad jumps 4×3, single-leg bounds 3×20m. Focus on stiff ankles and minimal ground contact.'
+                );
+                return `
+                <div class="glass-soft px-3.5 py-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer" onclick="toggleSpeedDetail('${sp.id}')">
+                      <button onclick="event.stopPropagation(); toggleSpeed('${sp.id}')" class="check-circle ${sp.done ? 'checked' : ''}">${sp.done ? '✓' : ''}</button>
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-amber-300">${esc(sp.day)}</div>
+                        <div class="text-xs text-white truncate">${esc(sp.focus)}</div>
+                      </div>
+                    </div>
+                    <button onclick="toggleSpeedDetail('${sp.id}')" class="text-[11px] text-slate-300 hover:text-amber-300 px-1.5">${isOpen ? '▲' : '▼'}</button>
+                  </div>
+                  ${isOpen ? `<div class="mt-2.5 pt-2 border-t border-white/10 text-[11px] text-slate-300 leading-relaxed">${esc(detail)}</div>` : ''}
+                </div>
+              `;
+              }).join('')}
+            </div>
+          </section>
+          <section class="glass lg:col-span-6 p-5 flex flex-col justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white mb-1">Daily Steps</h2>
+              <div class="text-4xl font-black text-white mt-3">${(d.steps || 0).toLocaleString()}</div>
+              <div class="text-xs text-slate-300 mt-1">steps logged today</div>
+            </div>
+            <div class="flex gap-2 mt-5">
+              <button onclick="adjDay('steps', -500)" class="flex-1 glass-soft py-2 text-xs font-bold">−500</button>
+              <button onclick="adjDay('steps', 500)" class="flex-1 btn-accent py-2 rounded-xl text-xs">+500</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderLearn() {
+      const d = getDay(currentDate);
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="glass lg:col-span-7 p-5">
+            <div class="flex justify-between items-center mb-2">
+              <h2 class="text-sm font-bold text-white">Bookshelf (Side-On)</h2>
+              <button onclick="addBook()" class="text-xs text-amber-300 font-semibold">+ Add Book</button>
+            </div>
+            <div class="flex items-end gap-2 px-4 pt-6 pb-2 min-h-[170px] overflow-x-auto">
+              ${state.books.map((b, i) => `
+                <div onclick="editBook('${b.id}')" title="Click to rename book" class="relative group flex-shrink-0 w-10 sm:w-12 rounded-t-md shadow-xl flex items-center justify-center py-2 px-1 cursor-pointer transition hover:-translate-y-2"
+                     style="height:${110 + (i % 3) * 18}px; background:${b.color};">
+                  <span class="text-[9px] font-bold text-white writing-mode-vertical" style="writing-mode: vertical-rl; transform: rotate(180deg);">${esc(b.title)}</span>
+                  <button onclick="event.stopPropagation(); delBook('${b.id}')" class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-500 text-white text-[10px] opacity-0 group-hover:opacity-100">&times;</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="h-4 rounded-b-lg bookshelf-wood w-full"></div>
+            <div class="mt-3 space-y-1.5 max-h-28 overflow-y-auto pr-1">
+              ${state.books.map(b => `
+                <div class="flex items-center gap-2 glass-soft px-2.5 py-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${b.color};"></span>
+                  <input id="bookInput_${b.id}" value="${esc(b.title)}" onchange="editBookTitleInline('${b.id}', this.value)" class="flex-1 bg-transparent text-xs text-white focus:outline-none" />
+                  <button onclick="delBook('${b.id}')" class="text-slate-400 hover:text-red-400 text-xs">&times;</button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="glass lg:col-span-5 p-5 space-y-4">
+            <div class="flex justify-between items-center">
+              <h2 class="text-sm font-bold text-white">Study Minutes</h2>
+              <div class="flex items-center gap-2">
+                <button onclick="adjDay('studyMins', -15)" class="glass-soft px-2.5 py-1 text-xs font-bold">−15</button>
+                <span class="text-lg font-black text-amber-300">${d.studyMins || 0}m</span>
+                <button onclick="adjDay('studyMins', 15)" class="btn-accent px-2.5 py-1 rounded-lg text-xs">+15</button>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-white/10">
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200">Subjects</h3>
+                <button onclick="addSubject()" class="text-xs text-amber-300 font-semibold">+ Add</button>
+              </div>
+              <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                ${state.subjects.map(sub => `
+                  <div class="flex items-center justify-between gap-2 glass-soft px-3 py-2">
+                    <input value="${esc(sub.name)}" onchange="editSubject('${sub.id}', this.value)" class="flex-1 bg-transparent text-xs text-white focus:outline-none" />
+                    <button onclick="delSubject('${sub.id}')" class="text-slate-400 hover:text-red-400 text-xs">&times;</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderGlow() {
+      const d = getDay(currentDate);
+      const glowList = state.glowItems || [];
+      const fruitsDone = (d.fruits || []).filter(Boolean).length;
+      const itemsDone = glowList.filter(item => d.glowDone?.[item.id]).length;
+      const totalItems = 3 + glowList.length;
+      const glowPct = Math.round(((fruitsDone + itemsDone) / Math.max(1, totalItems)) * 100);
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="glass lg:col-span-5 p-5 flex flex-col justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white mb-1">Fruits</h2>
+              <p class="text-xs text-slate-300 mb-4">Tap each fruit as you eat it today (${fruitsDone}/3)</p>
+              <div class="grid grid-cols-3 gap-2.5">
+                ${['🍎 Fruit 1', '🍌 Fruit 2', '🍊 Fruit 3'].map((lbl, i) => `
+                  <button onclick="toggleFruit(${i})" class="py-4 rounded-xl text-xs font-bold border transition ${d.fruits[i] ? 'btn-accent border-amber-300' : 'glass-soft text-slate-200'}">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10">
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <span class="text-slate-300 font-semibold">Daily Glow Score</span>
+                <span class="text-amber-300 font-black">${glowPct}%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full bg-amber-400 transition-all duration-300" style="width:${glowPct}%"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="glass lg:col-span-7 p-5">
+            <div class="flex justify-between items-center mb-3">
+              <h2 class="text-sm font-bold text-white">Daily Glow Checklist</h2>
+              <button onclick="addGlowItem()" class="text-xs text-amber-300 font-semibold">+ Add</button>
+            </div>
+            <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+              ${glowList.map(item => {
+                const on = !!d.glowDone?.[item.id];
+                return `
+                  <div class="flex items-center justify-between gap-2 glass-soft px-3 py-2.5">
+                    <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                      <button onclick="toggleGlowItem('${item.id}')" class="check-circle ${on ? 'checked' : ''}">${on ? '✓' : ''}</button>
+                      <input value="${esc(item.text)}" onchange="editGlowItem('${item.id}', this.value)" class="flex-1 bg-transparent text-xs text-white focus:outline-none truncate" />
+                    </div>
+                    <button onclick="delGlowItem('${item.id}')" class="text-slate-400 hover:text-red-400 text-xs px-1">&times;</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="glass lg:col-span-12 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+              <h2 class="text-sm font-bold text-white">${esc(state.settings.glowCounterTitle || 'Glow Counter')}</h2>
+              <p class="text-[11px] text-slate-300 mt-0.5">Customize this name in the Me page</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="adjGlowCounter(-1)" class="glass-soft px-5 py-2 rounded-xl text-sm font-bold hover:bg-white/10 transition">−1</button>
+              <span class="text-3xl font-black text-amber-300 min-w-[3.5rem] text-center">${state.settings.glowCounter || 0}</span>
+              <button onclick="adjGlowCounter(1)" class="btn-accent px-5 py-2 rounded-xl text-sm">+1</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderMoney() {
+      const s = state.settings;
+      const cur = s.savingsCurrent || 0;
+      const goal = Math.max(1, s.savingsGoal || 5000);
+      const pct = Math.min(100, Math.round((cur / goal) * 100));
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const earnings = state.monthlyEarnings || [0,0,0,0,0,0,0,0,0,0,0,0];
+      const totalEarned = earnings.reduce((a, b) => a + (b || 0), 0);
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="glass lg:col-span-5 p-6 flex flex-col justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">${esc(s.savingsTitle || 'Savings')}</h2>
+              <div class="flex items-center justify-between gap-4 mt-3">
+                <svg viewBox="0 0 80 100" class="w-20 h-24 flex-shrink-0" aria-label="Savings Jar">
+                  <defs>
+                    <clipPath id="jarClip">
+                      <path d="M18 22 L62 22 C68 22 72 28 72 36 L72 82 C72 90 66 94 58 94 L22 94 C14 94 8 90 8 82 L8 36 C8 28 12 22 18 22 Z" />
+                    </clipPath>
+                    <linearGradient id="jarFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#34d399" />
+                      <stop offset="100%" stop-color="#059669" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Lid -->
+                  <rect x="20" y="6" width="40" height="9" rx="3" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+                  <rect x="24" y="15" width="32" height="7" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" />
+                  <!-- Jar Body Fill -->
+                  <path d="M18 22 L62 22 C68 22 72 28 72 36 L72 82 C72 90 66 94 58 94 L22 94 C14 94 8 90 8 82 L8 36 C8 28 12 22 18 22 Z" fill="rgba(255,255,255,0.06)" />
+                  <rect x="0" y="${94 - (pct * 0.7)}" width="80" height="80" fill="url(#jarFill)" clip-path="url(#jarClip)" style="transition: y 0.45s ease;" />
+                  <!-- Jar Outline & Shine -->
+                  <path d="M18 22 L62 22 C68 22 72 28 72 36 L72 82 C72 90 66 94 58 94 L22 94 C14 94 8 90 8 82 L8 36 C8 28 12 22 18 22 Z" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+                  <line x1="17" y1="34" x2="17" y2="78" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <div class="text-right">
+                  <div class="text-4xl font-black text-emerald-300">£${cur.toLocaleString()}</div>
+                  <div class="text-xs text-slate-300 mt-1">of £${goal.toLocaleString()} goal (${pct}%)</div>
+                </div>
+              </div>
+              <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden mt-4">
+                <div class="h-full bg-emerald-400 transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-6">
+              <button onclick="adjSavings(-5)" class="glass-soft py-2 text-xs font-bold">−£5</button>
+              <button onclick="adjSavings(5)" class="btn-accent py-2 rounded-xl text-xs">+£5</button>
+              <button onclick="adjSavings(-50)" class="glass-soft py-2 text-xs font-bold">−£50</button>
+              <button onclick="adjSavings(50)" class="btn-accent py-2 rounded-xl text-xs">+£50</button>
+            </div>
+          </section>
+
+          <section class="glass lg:col-span-7 p-6">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="text-sm font-bold text-white">Monthly Earnings (£)</h2>
+              <span class="text-xs font-bold text-amber-300">Total: £${totalEarned.toLocaleString()}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+              ${months.map((m, i) => `
+                <div class="glass-soft p-3 flex flex-col items-center gap-2">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">${m}</div>
+                  <div class="text-sm font-black text-white">£${(earnings[i] || 0).toLocaleString()}</div>
+                  <div class="flex gap-1 w-full">
+                    <button onclick="adjMonthEarn(${i}, -50)" class="flex-1 bg-white/5 hover:bg-white/10 rounded py-1 text-[10px] font-bold">−</button>
+                    <button onclick="adjMonthEarn(${i}, 50)" class="flex-1 btn-accent rounded py-1 text-[10px]">+</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderYear() {
+      const dots = [];
+      for (let i = 0; i < 365; i++) {
+        const ds = addDays('2027-01-01', i);
+        const isRest = !!state.days[ds]?.restDay;
+        const pct = computePct(ds);
+        let bg = 'bg-white/10';
+        if (isRest || pct >= 80) bg = 'bg-emerald-400';
+        else if (pct >= 60) bg = 'bg-amber-400';
+        else if (pct >= 35) bg = 'bg-orange-400';
+        else if (pct > 0) bg = 'bg-rose-400/80';
+        dots.push(`<button onclick="jumpDate('${ds}')" title="${ds}: ${isRest ? 'Rest Day Pass (100%)' : pct + '%'}" class="w-3.5 h-3.5 rounded-sm ${bg} ${ds === currentDate ? 'ring-1 ring-white' : ''}"></button>`);
+      }
+      return `
+        <section class="glass p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-lg font-black text-white mb-1">2027 Year in Dots</h2>
+              <p class="text-xs text-slate-300">All 365 days — tap any dot to jump directly to that day.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-[10px] text-slate-300 font-medium">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-white/10"></span>0%</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-400/80"></span>1–34%</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>35–59%</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>60–79%</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span>80%+</span>
+            </div>
+          </div>
+          <div class="dots-grid">${dots.join('')}</div>
+        </section>
+      `;
+    }
+
+    function renderMe() {
+      const s = state.settings;
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="glass lg:col-span-4 p-6 space-y-4">
+            <h2 class="text-sm font-bold text-white">Theme Presets</h2>
+            <div class="flex flex-col gap-2">
+              <button onclick="setTheme('dusk')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-left ${state.theme==='dusk'?'btn-accent':'glass-soft'}">Alpine Dusk</button>
+              <button onclick="setTheme('emerald')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-left ${state.theme==='emerald'?'btn-accent':'glass-soft'}">Midnight Emerald</button>
+              <button onclick="setTheme('amber')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-left ${state.theme==='amber'?'btn-accent':'glass-soft'}">Sunset Amber</button>
+            </div>
+            <button onclick="downloadManifest()" class="w-full py-2 rounded-xl text-xs font-semibold btn-accent mt-2">Download manifest.json</button>
+            <button onclick="resetAll()" class="w-full py-2 rounded-xl text-xs font-semibold text-red-300 glass-soft mt-4">Reset All Data to Zero</button>
+          </section>
+
+          <section class="glass lg:col-span-8 p-6">
+            <h2 class="text-sm font-bold text-white mb-4">Customize All Goals & Titles</h2>
+            <form onsubmit="saveGoals(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div><label class="text-[11px] text-slate-300 block mb-1">Name</label><input id="sName" value="${esc(s.name)}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Savings Title</label><input id="sSavT" value="${esc(s.savingsTitle)}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Water Title</label><input id="sWatT" value="${esc(s.waterTitle)}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Water Goal (glasses)</label><input id="sWatG" type="number" value="${s.waterGoal}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Sleep Title</label><input id="sSlpT" value="${esc(s.sleepTitle)}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Sleep Goal (hours)</label><input id="sSlpG" type="number" step="0.5" value="${s.sleepGoal}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Move Title</label><input id="sMovT" value="${esc(s.moveTitle)}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Move Goal (mins)</label><input id="sMovG" type="number" value="${s.moveGoal}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Reading Title</label><input id="sRdT" value="${esc(s.readingTitle)}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Reading Goal (pages)</label><input id="sRdG" type="number" value="${s.readingGoal}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Savings Goal (£)</label><input id="sSavG" type="number" step="5" value="${s.savingsGoal}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div><label class="text-[11px] text-slate-300 block mb-1">Glow Counter Name</label><input id="sGlowCT" value="${esc(s.glowCounterTitle || 'Glow Counter')}" class="w-full glass-soft px-3 py-2 text-xs text-white focus:outline-none"/></div>
+              <div class="sm:col-span-2 flex justify-end mt-2">
+                <button type="submit" class="btn-accent px-6 py-2 rounded-xl text-xs">Save Settings</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      `;
+    }
+
+    function render() {
+      const c = document.getElementById('viewContainer');
+      if (!c) return;
+      try {
+        if (activeTab === 'today') c.innerHTML = renderToday();
+        else if (activeTab === 'climb') c.innerHTML = renderClimb();
+        else if (activeTab === 'physical') c.innerHTML = renderPhysical();
+        else if (activeTab === 'learn') c.innerHTML = renderLearn();
+        else if (activeTab === 'glow') c.innerHTML = renderGlow();
+        else if (activeTab === 'money') c.innerHTML = renderMoney();
+        else if (activeTab === 'year') c.innerHTML = renderYear();
+        else if (activeTab === 'me') c.innerHTML = renderMe();
+      } catch (e) {
+        c.innerHTML = `<div class="glass p-6 text-red-300 text-xs">Error: ${esc(e.message)}</div>`;
+      }
+    }
+
+    // --- HANDLERS ---
+    window.jumpDate = (ds) => { currentDate = ds; activeTab = 'today'; syncDateInputs(); updateTabsUI(); render(); };
+    window.adjDay = (k, d) => { const day = getDay(currentDate); day[k] = Math.max(0, Math.round(((day[k]||0) + d) * 10) / 10); saveState(); render(); };
+    window.toggleDayFlag = (k) => { const day = getDay(currentDate); day[k] = !day[k]; saveState(); render(); };
+    window.toggleFruit = (i) => { const day = getDay(currentDate); day.fruits[i] = !day.fruits[i]; saveState(); render(); };
+    window.addGlowItem = () => { if (!Array.isArray(state.glowItems)) state.glowItems = []; state.glowItems.push({ id: uid(), text: 'New Glow Habit' }); saveState(); render(); };
+    window.toggleGlowItem = (id) => { const day = getDay(currentDate); if (!day.glowDone) day.glowDone = {}; day.glowDone[id] = !day.glowDone[id]; saveState(); render(); };
+    window.editGlowItem = (id, v) => { const g = (state.glowItems || []).find(x => x.id === id); if (g) { g.text = v; saveState(); } };
+    window.delGlowItem = (id) => { state.glowItems = (state.glowItems || []).filter(x => x.id !== id); saveState(); render(); };
+    window.adjGlowCounter = (d) => { state.settings.glowCounter = Math.max(0, (state.settings.glowCounter || 0) + d); saveState(); render(); };
+    window.adjSavings = (d) => { state.settings.savingsCurrent = Math.max(0, (state.settings.savingsCurrent||0) + d); saveState(); render(); };
+    window.adjMonthEarn = (i, d) => { state.monthlyEarnings[i] = Math.max(0, (state.monthlyEarnings[i]||0) + d); saveState(); render(); };
+    window.setTheme = (t) => { state.theme = t; applyTheme(); saveState(); render(); };
+    window.addTop3 = () => { getDay(currentDate).top3.push({ id: uid(), text: '', done: false }); saveState(); render(); };
+    window.toggleTop3 = (id) => { const x = getDay(currentDate).top3.find(t=>t.id===id); if(x){x.done=!x.done; saveState(); render();} };
+    window.editTop3 = (id, v) => { const x = getDay(currentDate).top3.find(t=>t.id===id); if(x){x.text=v; saveState();} };
+    window.delTop3 = (id) => { const day = getDay(currentDate); day.top3 = day.top3.filter(t=>t.id!==id); saveState(); render(); };
+    window.addHabit = () => { state.habits.push({ id: uid(), name: 'New Habit' }); saveState(); render(); };
+    window.toggleHabit = (id) => { const day = getDay(currentDate); day.habitsDone[id] = !day.habitsDone[id]; saveState(); render(); };
+    window.editHabit = (id, v) => { const h = state.habits.find(x=>x.id===id); if(h){h.name=v; saveState();} };
+    window.delHabit = (id) => { state.habits = state.habits.filter(x=>x.id!==id); saveState(); render(); };
+    window.addGoal = () => { state.goals.push({ id: uid(), text: 'New 2027 Goal', done: false }); saveState(); render(); };
+    window.toggleGoal = (id) => { const g = state.goals.find(x=>x.id===id); if(g){g.done=!g.done; saveState(); render();} };
+    window.editGoal = (id, v) => { const g = state.goals.find(x=>x.id===id); if(g){g.text=v; saveState();} };
+    window.delGoal = (id) => { state.goals = state.goals.filter(x=>x.id!==id); saveState(); render(); };
+    window.addChallenge = () => { state.challenges.push({ id: uid(), text: 'New Challenge', done: false }); saveState(); render(); };
+    window.toggleChallenge = (id) => { const c = state.challenges.find(x=>x.id===id); if(c){c.done=!c.done; saveState(); render();} };
+    window.editChallenge = (id, v) => { const c = state.challenges.find(x=>x.id===id); if(c){c.text=v; saveState();} };
+    window.delChallenge = (id) => { state.challenges = state.challenges.filter(x=>x.id!==id); saveState(); render(); };
+    window.useRestPass = () => {
+      const k = currentDate.slice(0, 7);
+      const used = state.restPassesUsed[k] || 0;
+      const day = getDay(currentDate);
+      if (day.restDay) { showToast('Rest Day Pass already active for today'); return; }
+      if (used >= 2) { showToast('All 2 Rest Day Passes used this month'); return; }
+      state.restPassesUsed[k] = used + 1;
+      day.restDay = true;
+      saveState(); render(); showToast('Rest Day Pass activated — green dot earned!');
+    };
+    window.toggleSpeed = (id) => { const sp = state.speedPlan.find(x=>x.id===id); if(sp){sp.done=!sp.done; saveState(); render();} };
+    window.toggleSpeedDetail = (id) => { const sp = state.speedPlan.find(x=>x.id===id); if(sp){sp.expanded=!sp.expanded; saveState(); render();} };
+    window.addBook = () => { state.books.push({ id: uid(), title: 'New Book', color: '#7c3aed' }); saveState(); render(); };
+    window.editBook = (id) => {
+      const el = document.getElementById('bookInput_' + id);
+      if (el) { el.focus(); el.select(); }
+    };
+    window.editBookTitleInline = (id, v) => { const b = state.books.find(x=>x.id===id); if(b){b.title=v; saveState(); render();} };
+    window.delBook = (id) => { state.books = state.books.filter(x=>x.id!==id); saveState(); render(); };
+    window.addSubject = () => { state.subjects.push({ id: uid(), name: 'New Subject', pct: 0 }); saveState(); render(); };
+    window.editSubject = (id, v) => { const s = state.subjects.find(x=>x.id===id); if(s){s.name=v; saveState();} };
+    window.delSubject = (id) => { state.subjects = state.subjects.filter(x=>x.id!==id); saveState(); render(); };
+    window.saveGoals = (e) => {
+      e.preventDefault();
+      const s = state.settings;
+      s.name = document.getElementById('sName').value.trim() || 'Alex';
+      s.savingsTitle = document.getElementById('sSavT').value.trim() || 'Savings';
+      s.waterTitle = document.getElementById('sWatT').value.trim() || 'Water';
+      s.waterGoal = Math.max(1, Number(document.getElementById('sWatG').value) || 8);
+      s.sleepTitle = document.getElementById('sSlpT').value.trim() || 'Sleep';
+      s.sleepGoal = Math.max(1, Number(document.getElementById('sSlpG').value) || 8);
+      s.moveTitle = document.getElementById('sMovT').value.trim() || 'Move';
+      s.moveGoal = Math.max(5, Number(document.getElementById('sMovG').value) || 45);
+      s.readingTitle = document.getElementById('sRdT').value.trim() || 'Reading';
+      s.readingGoal = Math.max(1, Number(document.getElementById('sRdG').value) || 5);
+      s.savingsGoal = Math.max(5, Number(document.getElementById('sSavG').value) || 5000);
+      s.glowCounterTitle = document.getElementById('sGlowCT').value.trim() || 'Glow Counter';
+      saveState();
+      showToast('Settings saved');
+      render();
+    };
+    window.downloadManifest = () => {
+      const manifest = {
+        name: "STEADY 2027 — Alpine Life OS",
+        short_name: "STEADY",
+        start_url: "./index.html",
+        display: "standalone",
+        background_color: "#0b131d",
+        theme_color: "#0b131d",
+        icons: [
+          {
+            src: "watermarked_img_12400172963548790879.jpg.JPEG",
+            sizes: "512x512",
+            type: "image/jpeg",
+            purpose: "any maskable"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'manifest.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('manifest.json downloaded');
+    };
+    window.resetAll = () => {
+      customConfirm('Reset all data?', 'Everything will return cleanly to zero.', () => {
+        state = createDefaultState(); saveState(); applyTheme(); render(); showToast('Reset to zero');
+      });
+    };
+
+    // Bootstrap
+    loadLocal();
+    applyTheme();
+    syncDateInputs();
+    updateTabsUI();
+    render();
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => { activeTab = btn.dataset.tab; updateTabsUI(); render(); });
+    });
+    ['datePicker', 'datePickerMobile'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', e => { if(e.target.value){ currentDate = e.target.value; syncDateInputs(); render(); } });
+    });
+  </script>
+</body>
+</html>
